@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundMonth — Monthly YouTube Recap</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>SoundMonth</span>
+      </div>
+      <button type="button" id="demoBtn" class="btn-ghost">Load Demo</button>
+    </header>
+
+    <section class="builder-card" aria-label="Create Monthly Recap">
+      <h1 class="builder-title">Build Your Monthly Recap</h1>
+      <p class="builder-sub">Add your month, top artist, and up to 5 YouTube tracks to generate shareable cards and a 1-tap playlist.</p>
+
+      <form id="recapForm" class="recap-form">
+        <div class="grid-two">
+          <label class="field">
+            <span>Month & Year</span>
+            <input type="text" id="monthInput" value="December 2026" required />
+          </label>
+          <label class="field">
+            <span>Top Artist / Channel</span>
+            <input type="text" id="artistInput" placeholder="e.g. Jonas Brothers" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Vibe / Mood Tag</span>
+          <input type="text" id="vibeInput" placeholder="e.g. Late Night Pop & Feels" />
+        </label>
+
+        <div class="tracks-block">
+          <div class="tracks-header">
+            <span>Top 5 Tracks (Title + YouTube Link)</span>
+          </div>
+
+          <div class="track-row">
+            <span class="rank-pill">#1</span>
+            <input type="text" id="t1Title" placeholder="Song #1 title" required />
+            <input type="url" id="t1Url" placeholder="https://youtu.be/... or youtube.com/watch?v=..." />
+          </div>
+
+          <div class="track-row">
+            <span class="rank-pill">#2</span>
+            <input type="text" id="t2Title" placeholder="Song #2 title" />
+            <input type="url" id="t2Url" placeholder="YouTube link (optional)" />
+          </div>
+
+          <div class="track-row">
+            <span class="rank-pill">#3</span>
+            <input type="text" id="t3Title" placeholder="Song #3 title" />
+            <input type="url" id="t3Url" placeholder="YouTube link (optional)" />
+          </div>
+
+          <div class="track-row">
+            <span class="rank-pill">#4</span>
+            <input type="text" id="t4Title" placeholder="Song #4 title" />
+            <input type="url" id="t4Url" placeholder="YouTube link (optional)" />
+          </div>
+
+          <div class="track-row">
+            <span class="rank-pill">#5</span>
+            <input type="text" id="t5Title" placeholder="Song #5 title" />
+            <input type="url" id="t5Url" placeholder="YouTube link (optional)" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Generate SoundMonth</button>
+      </form>
+    </section>
+
+    <section id="recapSection" class="recap-section hidden" aria-label="Recap Cards">
+      <div class="card-stage">
+        <article class="story-card theme-crimson" id="storyCard">
+          <div class="story-top">
+            <span class="story-badge">SOUNDMONTH RECAP</span>
+            <span id="cardCounter" class="story-counter">1 / 4</span>
+          </div>
+          <div id="storyBody" class="story-body"></div>
+          <div class="story-footer">
+            <span>soundmonth</span>
+            <span id="cardMonthFooter">December 2026</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="nav-controls">
+        <button type="button" id="prevCardBtn" class="btn-secondary">← Prev</button>
+        <button type="button" id="nextCardBtn" class="btn-secondary">Next →</button>
+      </div>
+
+      <div class="playlist-actions">
+        <a id="openPlaylistBtn" class="btn-youtube" href="#" target="_blank" rel="noopener noreferrer">
+          ▶ Open Playlist on YouTube
+        </a>
+        <button type="button" id="copyListBtn" class="btn-ghost">Copy Tracklist</button>
+        <p id="statusMsg" class="status-msg" role="live"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
